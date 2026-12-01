@@ -18,6 +18,7 @@ class RuntimeVisualizer:
 
         render_classes: bool = self.config.get_opt('render_classes')
         render_functions: bool = self.config.get_opt('render_functions')
+        render_unsupported: bool = self.config.get_opt('render_unsupported')
 
         # First, add nodes
         for object_id, obj in snapshot.objects.items():
@@ -34,6 +35,8 @@ class RuntimeVisualizer:
                         continue
                     self.graph.add_function_node(object_id, obj)
                 case UnsupportedObject():
+                    if not render_unsupported:
+                        continue
                     self.graph.add_unsupported_node(object_id, obj)
                 case _:
                     raise TypeError(f"Unknown object type: {type(obj)!r}")
