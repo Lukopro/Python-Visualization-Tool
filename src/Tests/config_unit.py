@@ -29,6 +29,24 @@ assert config.get_opt('max_scopes') != 2.5
 config.update(max_scopes=True) # bad type
 assert config.get_opt('max_scopes') != True
 
+# render_classes tests
+config.update(render_classes="False") # bad type
+assert config.get_opt('render_classes') != "False"
+config.update(render_classes=1) # bad type
+assert config.get_opt('render_classes') != 1
+
+# render_functions tests
+config.update(render_functions="False") # bad type
+assert config.get_opt('render_functions') != "False"
+config.update(render_functions=1) # bad type
+assert config.get_opt('render_functions') != 1
+
+# render_unsupported tests
+config.update(render_unsupported="False") # bad type
+assert config.get_opt('render_unsupported') != "False"
+config.update(render_unsupported=1) # bad type
+assert config.get_opt('render_unsupported') != 1
+
 # height tests
 config.update(height=2.5) # bad type
 assert config.get_opt('height') != 2.5
