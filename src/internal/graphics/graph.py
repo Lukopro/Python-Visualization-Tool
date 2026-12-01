@@ -32,8 +32,8 @@ class Graph:
     # Remove data, keep config
     def reset_network(self):
         self.network = Network(
-            height=str(Config().get_opt('height')) + 'px',
-            width=str(Config().get_opt('width')) + 'px',
+            height='95vh',
+            width='100%',
             directed=True,
             bgcolor=self.config.get_opt("bg_color"),
             font_color=self.config.get_opt("font_color"),
@@ -201,6 +201,8 @@ class Graph:
 
         return """
                     {
+                        "autoResize": true,
+                        
                         "physics": {
                             "enabled": true,
                             "solver": "hierarchicalRepulsion",
