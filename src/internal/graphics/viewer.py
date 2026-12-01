@@ -340,7 +340,7 @@ def _run_worker(*, console_logging: bool = False) -> None:
             f"http://127.0.0.1:{server.server_port}/",
             width=Config().get_opt('width'),
             height=Config().get_opt('height'),
-            min_size=(400, 400),
+            min_size=(360, 360),
         )
 
         window.events.closed += lambda *_: stop.set()
