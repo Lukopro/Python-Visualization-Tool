@@ -403,7 +403,7 @@ class Graph:
         target = self._object_node_id(value)
 
         # In case the target was never added due to config
-        if not self._has_node(target):
+        if not self._has_node(source) or not self._has_node(target):
             return
 
         hover_description = f"{self._escape(label)} → Object #{value}"
