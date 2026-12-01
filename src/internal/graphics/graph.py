@@ -446,8 +446,9 @@ class Graph:
             node_id = f"frame:function:{index}"
 
             # Format label
-            lines = self._format_mapping_lines(list(
-                frame.arguments.items()) + list(frame.bindings.items()))
+            items = list(frame.arguments.items()) + list(frame.bindings.items())
+            # format_mapping_lines is read-only, so invariant warning is negligible
+            lines = self._format_mapping_lines(items)
 
             label = f"{frame.name}"
             if lines:
