@@ -275,7 +275,11 @@ class Graph:
         node_id = self._object_node_id(object_id)
 
         # Format label
-        lines = self._format_mapping_lines(list(enumerate(obj.values)))
+        horizontal = False # Implement config
+        if horizontal:
+            lines = self._format_list_lines(obj.values, True)
+        else:
+            lines = self._format_mapping_lines(list(enumerate(obj.values)))
 
         label = f"{obj.type}"
         if lines:
@@ -493,8 +497,8 @@ class Graph:
     @staticmethod
     def _format_value(value: Value) -> str:
         if isinstance(value, ObjectID):
-            # Objects are shown by edges, so format them as empty text
-            return ""
+            # Objects are shown by edges, so format them as blank text
+            return "   "
 
         # puts single quotes around string
         if isinstance(value, str):
@@ -502,6 +506,36 @@ class Graph:
 
         # value is an inline value, format using str() cast
         return str(value)
+
+    def _format_list_lines(self, items: list[Value], with_indices: bool) -> list[str]:
+        formatted_items = [Graph._format_value(value) for value in items]
+        if not with_indices:
+            return [('[' + ', '.join(formatted_items) + ']')]
+
+        # Create formatted string for indices
+        # Empty space to skip square bracket
+        indices_str = ' '
+
+        for i, itemstr in enumerate(formatted_items):
+            # Flaw: assumes ilen <= itemlen, not always true
+
+            itemlen = len(itemstr)
+            placement = (itemlen - 1) // 2 # Last index // 2
+            ilen = len(str(i))
+
+            left_padding = max(0, placement - ilen // 2)
+            right_padding = max(0, itemlen - left_padding - ilen)
+
+            # Two extra spaces because every item ends in ", "
+            istr = f"{' ' * left_padding}{i}{' ' * right_padding}  "
+
+            indices_str += istr
+
+        # Add last bracket, remove last two spaces (so remove one)
+        indices_str = indices_str[:-1]
+
+        return [indices_str] + [('[' + ', '.join(formatted_items) + ']')]
+
 
     def _format_mapping_lines(self, items: list[tuple[Value, Value]]) -> list[str]:
 
